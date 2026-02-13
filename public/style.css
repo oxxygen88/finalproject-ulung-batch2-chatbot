@@ -1,0 +1,197 @@
+/* General Body and Background */
+body {
+    /* PENGGUNA: Ganti 'assets/background.jpg' dengan path gambar Anda */
+    /* Contoh: background-image: url('assets/your-background-image.jpg'); */
+    background-image: url('asset/background.jpg'); /* Hapus atau ganti baris ini */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Membuat latar belakang statis saat di-scroll */
+    background-color: #0a0a0a; /* Warna fallback jika gambar tidak ada */
+    
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    height: 200vh; /* Tinggi sementara untuk menunjukkan efek scroll */
+}
+
+/* Main Page Layout */
+.page-container {
+    display: flex;
+    align-items: flex-start; /* Sejajarkan item ke atas */
+    gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.main-content {
+    flex: 1; /* Mengambil ruang yang tersisa */
+    background-color: rgba(20, 20, 20, 0.7); /* Latar belakang semi-transparan */
+    padding: 30px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px); /* Efek blur untuk browser yang mendukung */
+}
+
+.page-header {
+    text-align: left;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+}
+
+.logo-placeholder {
+    width: 150px; /* Lebar maksimum untuk logo Anda */
+    height: 60px; /* Tinggi maksimum untuk logo Anda */
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-placeholder img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Memastikan logo pas dan proporsional */
+}
+
+.page-header h1 {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.content-section {
+    max-width: 900px;
+}
+
+.content-section p {
+    line-height: 1.8;
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+/* Chatbot Container - STICKY */
+#chat-container {
+    width: 450px; /* Lebar tetap untuk chat */
+    flex-shrink: 0; /* Mencegah chat menyusut */
+    height: calc(100vh - 40px); /* Sesuaikan tinggi berdasarkan padding body */
+    position: sticky;
+    top: 20px; /* Cocokkan dengan padding body */
+    
+    display: flex;
+    flex-direction: column;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Existing Chat Styles */
+#chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chat-box::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background-color: #444;
+    border-radius: 4px;
+    border: 2px solid #1e1e1e;
+}
+
+.message {
+    display: flex;
+    max-width: 85%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.1em;
+}
+
+.message p, .message ul {
+    margin: 0;
+    padding: 0;
+}
+
+.message hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 10px 0;
+}
+
+.user-message {
+    background-color: #005A9C;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.model-message {
+    background-color: #006A4E;
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+#chat-form {
+    display: flex;
+    padding: 20px;
+    border-top: 1px solid #333;
+    background-color: #1e1e1e;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #444;
+    border-radius: 20px;
+    background-color: #333;
+    color: #e0e0e0;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+#user-input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+#chat-form button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+#chat-form button:hover {
+    background-color: #0056b3;
+}
+
+.thinking-message p {
+    font-style: italic;
+    color: #aaa;
+}
