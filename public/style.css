@@ -2,7 +2,7 @@
 body {
     /* PENGGUNA: Ganti 'assets/background.jpg' dengan path gambar Anda */
     /* Contoh: background-image: url('assets/your-background-image.jpg'); */
-    background-image: url('asset/background.jpg'); /* Hapus atau ganti baris ini */
+    background-image: url('assets/background.jpg'); /* Hapus atau ganti baris ini */
     background-size: cover;
     background-position: center;
     background-attachment: fixed; /* Membuat latar belakang statis saat di-scroll */

@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { readFile } from 'fs/promises';
 import { GoogleGenAI } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,6 +19,12 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const PORT = 3000;
+
+const SYSTEM_INSTRUCTION = await readFile(
+  path.join(__dirname, 'prompts', 'system.md'),
+  'utf8'
+);
+
 app.listen(PORT, () => console.log(`Server ready on http://localhost:${PORT}`));
 
 app.post('/api/chat', async (req, res) => {
@@ -37,9 +44,10 @@ app.post('/api/chat', async (req, res) => {
             contents,
             config: {
                 temperature: 0.9,
-                systemInstruction: 'Anda adalah seorang assisten kontraktor sipil dan arsitek serta ahli feng shui. Kamu bertindak sebagai konsultan user yang ingin membangun rumah yang sederhana dilahan terbatas.'
+                systemInstruction: SYSTEM_INSTRUCTION
             }
         });
+        
         res.status(200).json({ result: response.text });
     } catch (e) {
         console.log(e.message);
